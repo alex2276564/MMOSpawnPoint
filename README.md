@@ -1009,7 +1009,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👨‍💻 Authors
 
-**Primary Developer:** [alex2276564](https://github.com/alex2276564)
+**Primary Developer:** <https://github.com/alex2276564>
 
 **LLM Co-Authors:** This plugin was developed with significant assistance from AI language models:
 
