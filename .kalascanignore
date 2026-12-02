@@ -11,3 +11,20 @@
 #   - url-fetch-command: regex string contains "curl", "wget", "nc" etc.
 #     as pattern literals, not actual command invocations
 src/main/java/uz/alex2276564/iafurniturebreakrestricter/utils/SecurityUtils.java
+
+# False positive: SpawnManager.java is a spawn point manager that iterates
+# over SpawnEntry objects (config entries with priority, type, event).
+# The "entry" + "file" naming triggers the archive-extraction rule, but
+# this is a game spawn selector, not archive/unzip logic.
+#
+# Triggers:
+#   - archive-extraction: "entry.fileName()", "SpawnEntry" iteration
+src/main/java/uz/alex2276564/mmospawnpoint/manager/SpawnManager.java
+
+# False positive: MMOSpawnPointConfigManager.java logs spawn entry metadata
+# (type, name, event, fileName) during config load. Same naming pattern
+# as above — config entries, not archive entries.
+#
+# Triggers:
+#   - archive-extraction: "entry.fileName()" in config logging
+src/main/java/uz/alex2276564/mmospawnpoint/config/MMOSpawnPointConfigManager.java
